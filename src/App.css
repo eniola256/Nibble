@@ -8,21 +8,23 @@ body {
   background: var(--white);
 }
 
-h1, h2, .wordmark {
+h1, h2, .wordmark, .logo {
   font-family: 'Bagel Fat One', system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.1;
 }
 
-h2, .wordmark { color: var(--gold); text-shadow: 0.04em 0.04em 0 var(--brown); }
+h2, .wordmark, .logo { color: var(--gold); text-shadow: 0.04em 0.04em 0 var(--brown); }
 
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
 
 /* ---------- Scroll journey ---------- */
-.journey { --hero: 0; --in: 0; --rise: 0; --bake: 0; height: 420svh; }
+.journey { --hero: 0; --in: 0; --choc: 0; --banana: 0; height: 420svh; }
 
 .stage {
+  --u: 1cqw; /* size unit for ingredients */
+  --spread: 1%; /* how far they sit from the centre */
   position: sticky;
   top: 0;
   height: 100svh;
@@ -37,10 +39,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   inset: 0 0 auto;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 0.9rem 1.25rem;
   font-size: 0.85rem;
   z-index: 3;
 }
+
+.logo { font-size: 1.5rem; }
 
 .wordmark { font-size: 27cqw; text-align: center; white-space: nowrap; }
 
@@ -68,22 +73,34 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   width: calc(90cqw - var(--hero) * 32cqw);
   translate: -50% -50%;
   rotate: calc((1 - var(--hero)) * -14deg);
-  scale: calc(1 + var(--rise) * 0.18 + var(--bake) * 0.12);
+  scale: calc(1 + var(--choc) * 0.18);
   border: 0;
   background: none;
   filter: drop-shadow(0 1.25rem 1rem rgb(59 34 18 / 0.28));
   z-index: 2;
 }
+.loaf:focus-visible { border-radius: 45%; }
 .loaf img { display: block; width: 100%; max-height: 36svh; }
+/* The flavoured loaves sit on top of the classic one and cross-fade on scroll. */
+.loaf-classic { opacity: calc(1 - var(--choc)); }
+.loaf .loaf-swap { position: absolute; inset: 0; height: 100%; }
+.loaf .loaf-choc { opacity: calc(var(--choc) * (1 - var(--banana))); }
+.loaf .loaf-banana { opacity: var(--banana); }
+.still { display: none; }
 
 .piece {
   position: absolute;
-  --away: calc((1 - var(--in)) + var(--rise) * 0.14 + var(--bake) * 0.6);
+  left: calc(50% + (var(--x) - 50) * var(--spread));
+  width: calc(var(--size) * var(--u));
+  --away: calc(1 - var(--show));
   translate: calc(-50% + var(--dx) * var(--away) * 70cqw) calc(-50% + var(--dy) * var(--away) * 45svh);
   rotate: calc(var(--turn) + var(--away) * 90deg);
-  opacity: calc(var(--in) - var(--bake) * 1.2);
+  opacity: var(--show);
   pointer-events: none;
 }
+.classic { --show: calc(var(--in) * (1 - var(--choc))); }
+.choc { --show: calc(var(--choc) * (1 - var(--banana))); }
+.banana { --show: var(--banana); }
 .far { filter: blur(3px); }
 
 .step {
@@ -161,6 +178,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
 .price { font-size: 1.6rem; font-weight: 700; }
 .price small { font-size: 0.8rem; font-weight: 400; }
 .status { min-height: 1.5em; }
+.details { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
 
 @keyframes open { from { opacity: 0; scale: 0.92; } }
 @keyframes gather { from { opacity: 0; transform: rotate(var(--a)) translateY(-90cqw) rotate(calc(-1 * var(--a))); } }
@@ -177,13 +195,56 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
 @keyframes bite { to { scale: 1; } }
 @keyframes leave { to { opacity: 0; visibility: hidden; } }
 
+/* ---------- Big screens ---------- */
+@media (min-width: 56rem) and (orientation: landscape) {
+  .stage {
+    --u: min(1cqw, 0.65svh);
+    --spread: 0.78%;
+    --big: min(46vw, 80svh); /* loaf width in the hero */
+    --small: min(30vw, 50svh); /* loaf width in the story */
+    max-width: none;
+  }
+  .bar { padding: 1.25rem 3rem; font-size: 1rem; }
+  .logo { font-size: 2rem; }
+  .stage > .wordmark { top: 10svh; font-size: min(27vw, 46svh); }
+  .loaf {
+    left: calc(32% + var(--hero) * 18%);
+    top: calc(63svh - var(--hero) * 12svh);
+    width: calc(var(--big) - var(--hero) * (var(--big) - var(--small)));
+  }
+  .loaf img { max-height: none; }
+  .hero-copy { inset: 62svh 5% auto 58%; text-align: left; }
+  .hero-copy h1 { font-size: min(3.4vw, 6svh); }
+  .hero-copy p { margin-inline: 0; }
+  .order { bottom: 5svh; left: calc(58% - var(--hero) * 8%); transform: translateX(calc(var(--hero) * -50%)); }
+  .hint { bottom: calc(5svh + 4.25rem); }
+  .step { padding: 11svh 1.5rem calc(5svh + 6.5rem); }
+  .step h2 { font-size: min(11vw, 16svh); }
+
+  .product { max-width: none; padding: 3rem; }
+  .product[open] { flex-direction: row; gap: 6vw; }
+  .orbit { width: min(48vw, 80svh); }
+  .details { align-items: flex-start; text-align: left; }
+  .product h2 { font-size: min(5vw, 4.5rem); }
+
+  .footer { max-width: none; }
+  .footer .wordmark { font-size: 16vw; }
+}
+
 /* ---------- Reduced motion: same content, no scroll effects ---------- */
 @media (prefers-reduced-motion: reduce) {
   .journey { height: auto; }
   .stage { position: static; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 3.5rem 1.5rem 2rem; text-align: center; }
-  .stage > .wordmark, .hero-copy, .loaf, .step, .order, .hint { position: static; translate: none; transform: none; rotate: none; scale: 1; opacity: 1; padding-inline: 0; }
-  .loaf { width: 90%; }
+  .stage > .wordmark, .stage > .hero-copy, .stage > .loaf, .stage > .step, .stage > .order, .stage > .hint { position: static; translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
+  /* Kept apart: the CSS minifier drops translate and rotate when transform shares a rule. */
+  .stage > .order { transform: none; }
+  .loaf { width: min(90%, 30rem); }
+  .loaf-classic { opacity: 1; }
   .step { padding: 0; gap: 0.5rem; }
-  .pieces, .hint { display: none; }
+  .pieces, .hint, .loaf .loaf-swap { display: none; }
+  .step .still { display: block; width: min(90%, 24rem); border: 0; background: none; pointer-events: auto; }
+  .still img { display: block; width: 100%; }
   .product[open], .orbit img { animation: none; }
+  .stage > .hero-copy { text-align: center; }
+  .hero-copy p { margin-inline: auto; }
 }

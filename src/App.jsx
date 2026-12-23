@@ -6,16 +6,16 @@ import ProductView from './components/ProductView'
 
 export default function App() {
   const [cart, setCart] = useState(0)
-  const [open, setOpen] = useState(false)
+  const [flavour, setFlavour] = useState(null) // which product view is open
 
   return (
     <>
       <Loader />
       <main>
-        <Journey cart={cart} onOpen={() => setOpen(true)} />
+        <Journey cart={cart} onOpen={setFlavour} />
       </main>
       <Footer />
-      <ProductView open={open} cart={cart} onAdd={() => setCart((n) => n + 1)} onClose={() => setOpen(false)} />
+      <ProductView flavour={flavour} cart={cart} onAdd={() => setCart((n) => n + 1)} onClose={() => setFlavour(null)} />
     </>
   )
 }

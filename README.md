@@ -32,6 +32,16 @@ The loader plays on the first visit only. Add `?loader=1` to the address to repl
 
 Newest first. Every change gets an entry: what changed, why, and which files.
 
+### 2026-12-24
+
+- Replaced the "Baked" step with "Banana": banana bread with its own ingredients and product view (sample price). Six new drawings in `public/img/`. Confirm Nibbles sells it before filming.
+- Replaced the "Risen" step with "Chocolate": the loaf swaps to a chocolate bread with its own ingredients and its own product view (sample price). Seven new drawings in `public/img/`.
+- The chocolate bread is a concept addition. Check whether Nibbles sells one before filming.
+- Added a big-screen layout (landscape, 896px and wider) for the hero, scroll scene, product view and footer (`App.css`, `ProductView.jsx`, `Journey.jsx`).
+- Replaced the "Unofficial concept" label in the top bar with a Nibbles wordmark. The footer still says it is unofficial.
+- Fixed: with reduced motion on, the loaf and step text stayed offset and tilted in the production build.
+- Checked in Chromium at 1440x800, 1280x620 and 375x740. Not checked on a real device or Safari.
+
 ### 2026-12-23 (build)
 
 - Added the loader (`Loader.jsx`), one continuous hero and scroll scene (`Journey.jsx`), the product view with a cart count (`ProductView.jsx`) and a short footer (`Footer.jsx`).

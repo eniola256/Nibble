@@ -55,7 +55,7 @@ export default function Journey({ cart, onOpen }) {
     <section className={`journey${step >= 0 ? ' in-story' : ''}`} ref={section}>
       <div className="stage">
         <nav className="bar">
-          <span>Unofficial concept</span>
+          <span className="logo">Nibbles</span>
           <span aria-live="polite">Cart {cart}</span>
         </nav>
 
@@ -73,7 +73,7 @@ export default function Journey({ cart, onOpen }) {
               src={p.src}
               alt=""
               className={p.far ? 'piece far' : 'piece'}
-              style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.size}cqw`, '--dx': p.dx, '--dy': p.dy, '--turn': `${p.turn}deg` }}
+              style={{ '--x': p.x, '--size': p.size, top: `${p.y}%`, '--dx': p.dx, '--dy': p.dy, '--turn': `${p.turn}deg` }}
             />
           ))}
         </div>

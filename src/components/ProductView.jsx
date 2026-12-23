@@ -27,18 +27,20 @@ export default function ProductView({ open, cart, onAdd, onClose }) {
         <img className="product-loaf" src={art.sliced} alt="A sliced loaf of bread" />
       </div>
 
-      <h2 id="product-name">Nibbles Loaf</h2>
-      <p className="price">₦1,500 <small>sample price</small></p>
-      <button
-        className="button"
-        onClick={() => {
-          onAdd()
-          setAdded(true)
-        }}
-      >
-        Add to cart
-      </button>
-      <p className="status" role="status">{added ? `Added. ${cart} in your cart.` : ''}</p>
+      <div className="details">
+        <h2 id="product-name">Nibbles Loaf</h2>
+        <p className="price">₦1,500 <small>sample price</small></p>
+        <button
+          className="button"
+          onClick={() => {
+            onAdd()
+            setAdded(true)
+          }}
+        >
+          Add to cart
+        </button>
+        <p className="status" role="status">{added ? `Added. ${cart} in your cart.` : ''}</p>
+      </div>
     </dialog>
   )
 }

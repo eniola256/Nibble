@@ -1,33 +1,21 @@
-function Hero() {
-  return (
-    <header className="hero">
-      <nav className="nav">
-        <span className="brand">Nibbles</span>
-        <span className="tag">Unofficial concept</span>
-      </nav>
-
-      <div className="hero-content">
-        <h1 className="rise">Fresh, soft bread, right to your door</h1>
-        {/* Swap public/loaf.svg for your own cut-out photo */}
-        <img className="loaf rise" src="/loaf.svg" alt="A golden loaf of bread" />
-        <p className="rise">Soft on your tongue, gently sweet and full of flavour.</p>
-        <a className="button rise" href="#products">Order bread</a>
-        <small className="rise">Check delivery in your area</small>
-      </div>
-    </header>
-  )
-}
+import { useState } from 'react'
+import Footer from './components/Footer'
+import Journey from './components/Journey'
+import Loader from './components/Loader'
+import ProductView from './components/ProductView'
 
 export default function App() {
+  const [cart, setCart] = useState(0)
+  const [open, setOpen] = useState(false)
+
   return (
     <>
-      <Hero />
+      <Loader />
       <main>
-        <section id="products" className="placeholder">
-          <h2>Pick your Nibbles</h2>
-          <p>Products come next.</p>
-        </section>
+        <Journey cart={cart} onOpen={() => setOpen(true)} />
       </main>
+      <Footer />
+      <ProductView open={open} cart={cart} onAdd={() => setCart((n) => n + 1)} onClose={() => setOpen(false)} />
     </>
   )
 }

@@ -15,4 +15,10 @@ export const art = {
   chunks: '/img/chunks.svg',
   cocoa: '/img/cocoa.svg',
   beans: '/img/beans.svg',
+  bananaLoaf: '/img/banana-loaf.svg',
+  bananaSliced: '/img/banana-sliced.svg',
+  banana: '/img/banana.svg',
+  bananas: '/img/bananas.svg',
+  bananaSlices: '/img/banana-slices.svg',
+  cinnamon: '/img/cinnamon.svg',
 }

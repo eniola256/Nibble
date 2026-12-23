@@ -3,8 +3,8 @@ import { art } from '../art'
 
 const steps = [
   { title: 'Mixed', line: 'Flour, eggs, butter and a little sugar.' },
-  { title: 'Chocolate', line: 'Cocoa in the dough, chocolate chunks inside.' },
-  { title: 'Baked', line: 'Golden on top, soft inside.' },
+  { title: 'Chocolate', line: 'Cocoa in the dough, chocolate chunks inside.', flavour: 'choc', still: art.chocLoaf },
+  { title: 'Banana', line: 'Ripe bananas in a soft, sweet crumb.', flavour: 'banana', still: art.bananaLoaf },
 ]
 
 // x/y: resting place in % of the stage. dx/dy: direction it flies in from.
@@ -28,9 +28,22 @@ const chocPieces = [
   { src: art.beans, x: 7, y: 51, size: 12, dx: -1, dy: 0.1, turn: -40, far: true },
 ]
 
+const bananaPieces = [
+  { src: art.bananas, x: 14, y: 30, size: 27, dx: -1, dy: -0.6, turn: -12 },
+  { src: art.egg, x: 83, y: 28, size: 21, dx: 1, dy: -0.8, turn: -16 },
+  { src: art.butter, x: 17, y: 70, size: 24, dx: -1, dy: 0.7, turn: 8 },
+  { src: art.cinnamon, x: 82, y: 69, size: 26, dx: 1, dy: 0.8, turn: 6 },
+  { src: art.bananaSlices, x: 56, y: 31, size: 24, dx: 0.3, dy: -1, turn: 0 },
+  { src: art.banana, x: 92, y: 49, size: 15, dx: 1, dy: 0, turn: 60, far: true },
+  { src: art.bananaSlices, x: 7, y: 51, size: 13, dx: -1, dy: 0.1, turn: -40, far: true },
+]
+
+const names = { classic: 'Nibbles Loaf', choc: 'Chocolate Loaf', banana: 'Banana Bread' }
+
 const allPieces = [
   ...pieces.map((p) => ({ ...p, set: 'classic' })),
   ...chocPieces.map((p) => ({ ...p, set: 'choc' })),
+  ...bananaPieces.map((p) => ({ ...p, set: 'banana' })),
 ]
 
 const clamp = (n) => Math.min(1, Math.max(0, n))
@@ -39,7 +52,7 @@ const ease = (n) => n * n * (3 - 2 * n)
 export default function Journey({ cart, onOpen }) {
   const section = useRef(null)
   const [step, setStep] = useState(-1) // -1 is the hero
-  const flavour = step === 1 ? 'choc' : 'classic'
+  const flavour = steps[step]?.flavour ?? 'classic'
 
   useEffect(() => {
     let frame = 0
@@ -50,9 +63,9 @@ export default function Journey({ cart, onOpen }) {
       const p = distance > 0 ? clamp(-el.getBoundingClientRect().top / distance) : 0
       el.style.setProperty('--hero', ease(clamp(p / 0.2))) // loaf leaves the hero
       el.style.setProperty('--in', ease(clamp((p - 0.1) / 0.22))) // ingredients arrive
-      el.style.setProperty('--choc', ease(clamp((p - 0.4) / 0.14))) // swap to chocolate
-      el.style.setProperty('--bake', ease(clamp((p - 0.72) / 0.14))) // back to the classic loaf
-      setStep(p < 0.14 ? -1 : p < 0.45 ? 0 : p < 0.74 ? 1 : 2)
+      el.style.setProperty('--choc', ease(clamp((p - 0.38) / 0.14))) // swap to chocolate
+      el.style.setProperty('--banana', ease(clamp((p - 0.68) / 0.14))) // swap to banana bread
+      setStep(p < 0.14 ? -1 : p < 0.43 ? 0 : p < 0.74 ? 1 : 2)
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(update)
@@ -97,20 +110,21 @@ export default function Journey({ cart, onOpen }) {
         <button
           className="loaf"
           onClick={() => onOpen(flavour)}
-          aria-label={flavour === 'choc' ? 'View the Chocolate Loaf' : 'View the Nibbles Loaf'}
+          aria-label={`View the ${names[flavour]}`}
         >
-          <img src={art.loaf} alt="" />
-          <img className="loaf-choc" src={art.chocLoaf} alt="" />
+          <img className="loaf-classic" src={art.loaf} alt="" />
+          <img className="loaf-swap loaf-choc" src={art.chocLoaf} alt="" />
+          <img className="loaf-swap loaf-banana" src={art.bananaLoaf} alt="" />
         </button>
 
         {steps.map((s, i) => (
           <div key={s.title} className={`step${step === i ? ' on' : ''}`}>
             <h2>{s.title}</h2>
             <p>{s.line}</p>
-            {s.title === 'Chocolate' && (
+            {s.still && (
               // Only shown with reduced motion, where the loaf does not change on scroll.
-              <button className="still" onClick={() => onOpen('choc')} aria-label="View the Chocolate Loaf">
-                <img src={art.chocLoaf} alt="" />
+              <button className="still" onClick={() => onOpen(s.flavour)} aria-label={`View the ${names[s.flavour]}`}>
+                <img src={s.still} alt="" />
               </button>
             )}
           </div>

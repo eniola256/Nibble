@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
 
 /* ---------- Scroll journey ---------- */
-.journey { --hero: 0; --in: 0; --choc: 0; --bake: 0; height: 420svh; }
+.journey { --hero: 0; --in: 0; --choc: 0; --banana: 0; height: 420svh; }
 
 .stage {
   --u: 1cqw; /* size unit for ingredients */
@@ -73,7 +73,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   width: calc(90cqw - var(--hero) * 32cqw);
   translate: -50% -50%;
   rotate: calc((1 - var(--hero)) * -14deg);
-  scale: calc(1 + var(--choc) * 0.18 + var(--bake) * 0.12);
+  scale: calc(1 + var(--choc) * 0.18);
   border: 0;
   background: none;
   filter: drop-shadow(0 1.25rem 1rem rgb(59 34 18 / 0.28));
@@ -81,8 +81,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
 }
 .loaf:focus-visible { border-radius: 45%; }
 .loaf img { display: block; width: 100%; max-height: 36svh; }
-/* The chocolate loaf sits on top of the classic one and fades in, then out. */
-.loaf .loaf-choc { position: absolute; inset: 0; height: 100%; opacity: calc(var(--choc) * (1 - var(--bake))); }
+/* The flavoured loaves sit on top of the classic one and cross-fade on scroll. */
+.loaf-classic { opacity: calc(1 - var(--choc)); }
+.loaf .loaf-swap { position: absolute; inset: 0; height: 100%; }
+.loaf .loaf-choc { opacity: calc(var(--choc) * (1 - var(--banana))); }
+.loaf .loaf-banana { opacity: var(--banana); }
 .still { display: none; }
 
 .piece {
@@ -96,7 +99,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   pointer-events: none;
 }
 .classic { --show: calc(var(--in) * (1 - var(--choc))); }
-.choc { --show: calc(var(--choc) * (1 - var(--bake))); }
+.choc { --show: calc(var(--choc) * (1 - var(--banana))); }
+.banana { --show: var(--banana); }
 .far { filter: blur(3px); }
 
 .step {
@@ -235,8 +239,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   /* Kept apart: the CSS minifier drops translate and rotate when transform shares a rule. */
   .stage > .order { transform: none; }
   .loaf { width: min(90%, 30rem); }
+  .loaf-classic { opacity: 1; }
   .step { padding: 0; gap: 0.5rem; }
-  .pieces, .hint, .loaf .loaf-choc { display: none; }
+  .pieces, .hint, .loaf .loaf-swap { display: none; }
   .step .still { display: block; width: min(90%, 24rem); border: 0; background: none; pointer-events: auto; }
   .still img { display: block; width: 100%; }
   .product[open], .orbit img { animation: none; }

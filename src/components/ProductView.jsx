@@ -17,6 +17,13 @@ const products = {
     alt: 'A sliced chocolate loaf',
     ring: [art.cocoaPod, art.chocBar, art.chunks, art.cocoa, art.beans, art.chunks],
   },
+  banana: {
+    name: 'Banana Bread',
+    price: '₦2,500',
+    image: art.bananaSliced,
+    alt: 'Sliced banana bread',
+    ring: [art.bananas, art.egg, art.butter, art.bananaSlices, art.cinnamon, art.banana],
+  },
 }
 
 export default function ProductView({ flavour, cart, onAdd, onClose }) {

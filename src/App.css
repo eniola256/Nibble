@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
 
 /* ---------- Scroll journey ---------- */
-.journey { --hero: 0; --in: 0; --rise: 0; --bake: 0; height: 420svh; }
+.journey { --hero: 0; --in: 0; --choc: 0; --bake: 0; height: 420svh; }
 
 .stage {
   --u: 1cqw; /* size unit for ingredients */
@@ -73,24 +73,30 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   width: calc(90cqw - var(--hero) * 32cqw);
   translate: -50% -50%;
   rotate: calc((1 - var(--hero)) * -14deg);
-  scale: calc(1 + var(--rise) * 0.18 + var(--bake) * 0.12);
+  scale: calc(1 + var(--choc) * 0.18 + var(--bake) * 0.12);
   border: 0;
   background: none;
   filter: drop-shadow(0 1.25rem 1rem rgb(59 34 18 / 0.28));
   z-index: 2;
 }
+.loaf:focus-visible { border-radius: 45%; }
 .loaf img { display: block; width: 100%; max-height: 36svh; }
+/* The chocolate loaf sits on top of the classic one and fades in, then out. */
+.loaf .loaf-choc { position: absolute; inset: 0; height: 100%; opacity: calc(var(--choc) * (1 - var(--bake))); }
+.still { display: none; }
 
 .piece {
   position: absolute;
   left: calc(50% + (var(--x) - 50) * var(--spread));
   width: calc(var(--size) * var(--u));
-  --away: calc((1 - var(--in)) + var(--rise) * 0.14 + var(--bake) * 0.6);
+  --away: calc(1 - var(--show));
   translate: calc(-50% + var(--dx) * var(--away) * 70cqw) calc(-50% + var(--dy) * var(--away) * 45svh);
   rotate: calc(var(--turn) + var(--away) * 90deg);
-  opacity: calc(var(--in) - var(--bake) * 1.2);
+  opacity: var(--show);
   pointer-events: none;
 }
+.classic { --show: calc(var(--in) * (1 - var(--choc))); }
+.choc { --show: calc(var(--choc) * (1 - var(--bake))); }
 .far { filter: blur(3px); }
 
 .step {
@@ -230,7 +236,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   .stage > .order { transform: none; }
   .loaf { width: min(90%, 30rem); }
   .step { padding: 0; gap: 0.5rem; }
-  .pieces, .hint { display: none; }
+  .pieces, .hint, .loaf .loaf-choc { display: none; }
+  .step .still { display: block; width: min(90%, 24rem); border: 0; background: none; pointer-events: auto; }
+  .still img { display: block; width: 100%; }
   .product[open], .orbit img { animation: none; }
   .stage > .hero-copy { text-align: center; }
   .hero-copy p { margin-inline: auto; }

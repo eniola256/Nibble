@@ -34,6 +34,8 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-24
 
+- Replaced the "Risen" step with "Chocolate": the loaf swaps to a chocolate bread with its own ingredients and its own product view (sample price). Seven new drawings in `public/img/`.
+- The chocolate bread is a concept addition. Check whether Nibbles sells one before filming.
 - Added a big-screen layout (landscape, 896px and wider) for the hero, scroll scene, product view and footer (`App.css`, `ProductView.jsx`, `Journey.jsx`).
 - Replaced the "Unofficial concept" label in the top bar with a Nibbles wordmark. The footer still says it is unofficial.
 - Fixed: with reduced motion on, the loaf and step text stayed offset and tilted in the production build.

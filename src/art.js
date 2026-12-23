@@ -8,4 +8,11 @@ export const art = {
   egg: '/img/egg.svg',
   butter: '/img/butter.svg',
   sugar: '/img/sugar.svg',
+  chocLoaf: '/img/choc-loaf.svg',
+  chocSliced: '/img/choc-sliced.svg',
+  chocBar: '/img/choc-bar.svg',
+  cocoaPod: '/img/cocoa-pod.svg',
+  chunks: '/img/chunks.svg',
+  cocoa: '/img/cocoa.svg',
+  beans: '/img/beans.svg',
 }

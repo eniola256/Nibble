@@ -26,6 +26,9 @@ export default function Loader() {
           <span key={i} className="bite" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${0.25 + i * 0.12}s` }} />
         ))}
       </div>
+      <p className="loader-text">
+        Loading<span>.</span><span>.</span><span>.</span>
+      </p>
     </div>
   )
 }

@@ -34,6 +34,7 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-24
 
+- Added "Loading" with three animated dots under the loader (`Loader.jsx`, `App.css`).
 - The loader now plays on every page load instead of only the first visit (`Loader.jsx`).
 - Replaced the "Baked" step with "Banana": banana bread with its own ingredients and product view (sample price). Six new drawings in `public/img/`. Confirm Nibbles sells it before filming.
 - Replaced the "Risen" step with "Chocolate": the loaf swaps to a chocolate bread with its own ingredients and its own product view (sample price). Seven new drawings in `public/img/`.

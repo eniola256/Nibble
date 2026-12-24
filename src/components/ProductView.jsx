@@ -1,39 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { art } from '../art'
+import { products } from '../content'
 
-// Prices are samples.
-const products = {
-  classic: {
-    name: 'Nibbles Loaf',
-    price: '₦1,500',
-    image: art.sliced,
-    alt: 'A sliced loaf of bread',
-    ring: [art.wheat, art.egg, art.butter, art.flour, art.sugar, art.wheat],
-  },
-  choc: {
-    name: 'Chocolate Loaf',
-    price: '₦2,000',
-    image: art.chocSliced,
-    alt: 'A sliced chocolate loaf',
-    ring: [art.cocoaPod, art.chocBar, art.chunks, art.cocoa, art.beans, art.chunks],
-  },
-  banana: {
-    name: 'Banana Bread',
-    price: '₦2,500',
-    image: art.bananaSliced,
-    alt: 'Sliced banana bread',
-    ring: [art.bananas, art.egg, art.butter, art.bananaSlices, art.cinnamon, art.banana],
-  },
-}
+const ring = [art.wheat, art.egg, art.butter, art.flour, art.sugar, art.wheat]
 
-export default function ProductView({ flavour, cart, onAdd, onClose }) {
+export default function ProductView({ selected, cart, onAdd, onClose }) {
   const dialog = useRef(null)
   const [added, setAdded] = useState(false)
-  const product = products[flavour] ?? products.classic
+  const product = products[selected] ?? products.loaf
 
   useEffect(() => {
-    if (flavour && !dialog.current.open) dialog.current.showModal()
-  }, [flavour])
+    if (selected && !dialog.current.open) dialog.current.showModal()
+  }, [selected])
 
   const handleClose = () => {
     setAdded(false)
@@ -45,10 +23,10 @@ export default function ProductView({ flavour, cart, onAdd, onClose }) {
       <button className="close" onClick={() => dialog.current.close()} aria-label="Close">×</button>
 
       <div className="orbit">
-        {product.ring.map((src, i) => (
+        {ring.map((src, i) => (
           <img key={i} src={src} alt="" style={{ '--a': `${i * 60 + 20}deg`, animationDelay: `${i * 0.05}s` }} />
         ))}
-        <img className="product-loaf" src={product.image} alt={product.alt} />
+        <img className="product-loaf" src={product.view} alt={product.name} />
       </div>
 
       <div className="details">

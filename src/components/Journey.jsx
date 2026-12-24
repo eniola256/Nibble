@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { art } from '../art'
+import { products } from '../content'
 
+// The bakery's site gives no recipes, so the flying ingredients are illustrative.
 const steps = [
-  { title: 'Mixed', line: 'Flour, eggs, butter and a little sugar.' },
-  { title: 'Chocolate', line: 'Cocoa in the dough, chocolate chunks inside.', flavour: 'choc', still: art.chocLoaf },
-  { title: 'Banana', line: 'Ripe bananas in a soft, sweet crumb.', flavour: 'banana', still: art.bananaLoaf },
+  { title: 'Loaf', line: 'Freshly baked Nibbles bread.', product: 'loaf' },
+  { title: 'Tea Buns', line: 'Nibbles in bun size.', product: 'buns' },
+  { title: 'Suncrust', line: 'Comes in Jumbo and Mini.', product: 'jumbo' },
 ]
 
 // x/y: resting place in % of the stage. dx/dy: direction it flies in from.
@@ -18,41 +20,29 @@ const pieces = [
   { src: art.egg, x: 7, y: 51, size: 11, dx: -1, dy: 0.1, turn: -30, far: true },
 ]
 
-const chocPieces = [
-  { src: art.cocoaPod, x: 13, y: 30, size: 23, dx: -1, dy: -0.6, turn: -24 },
-  { src: art.chocBar, x: 84, y: 29, size: 19, dx: 1, dy: -0.8, turn: 18 },
-  { src: art.chunks, x: 17, y: 70, size: 25, dx: -1, dy: 0.7, turn: -8 },
-  { src: art.cocoa, x: 82, y: 69, size: 27, dx: 1, dy: 0.8, turn: 0 },
-  { src: art.beans, x: 56, y: 31, size: 24, dx: 0.3, dy: -1, turn: 10 },
-  { src: art.chunks, x: 92, y: 49, size: 13, dx: 1, dy: 0, turn: 50, far: true },
-  { src: art.beans, x: 7, y: 51, size: 12, dx: -1, dy: 0.1, turn: -40, far: true },
+// The same ingredients, rearranged for each bread so they swap on scroll.
+const places = [
+  { x: 13, y: 30, size: 22, dx: -1, dy: -0.6, turn: -24 },
+  { x: 83, y: 28, size: 21, dx: 1, dy: -0.8, turn: 16 },
+  { x: 17, y: 70, size: 24, dx: -1, dy: 0.7, turn: -8 },
+  { x: 82, y: 69, size: 22, dx: 1, dy: 0.8, turn: 10 },
+  { x: 56, y: 31, size: 30, dx: 0.3, dy: -1, turn: 0 },
 ]
-
-const bananaPieces = [
-  { src: art.bananas, x: 14, y: 30, size: 27, dx: -1, dy: -0.6, turn: -12 },
-  { src: art.egg, x: 83, y: 28, size: 21, dx: 1, dy: -0.8, turn: -16 },
-  { src: art.butter, x: 17, y: 70, size: 24, dx: -1, dy: 0.7, turn: 8 },
-  { src: art.cinnamon, x: 82, y: 69, size: 26, dx: 1, dy: 0.8, turn: 6 },
-  { src: art.bananaSlices, x: 56, y: 31, size: 24, dx: 0.3, dy: -1, turn: 0 },
-  { src: art.banana, x: 92, y: 49, size: 15, dx: 1, dy: 0, turn: 60, far: true },
-  { src: art.bananaSlices, x: 7, y: 51, size: 13, dx: -1, dy: 0.1, turn: -40, far: true },
-]
-
-const names = { classic: 'Nibbles Loaf', choc: 'Chocolate Loaf', banana: 'Banana Bread' }
+const arrange = (sources) => sources.map((src, i) => ({ ...places[i], src }))
 
 const allPieces = [
-  ...pieces.map((p) => ({ ...p, set: 'classic' })),
-  ...chocPieces.map((p) => ({ ...p, set: 'choc' })),
-  ...bananaPieces.map((p) => ({ ...p, set: 'banana' })),
+  ...pieces.map((p) => ({ ...p, set: 'one' })),
+  ...arrange([art.egg, art.sugar, art.wheat, art.butter, art.flour]).map((p) => ({ ...p, set: 'two' })),
+  ...arrange([art.butter, art.wheat, art.sugar, art.egg, art.flour]).map((p) => ({ ...p, set: 'three' })),
 ]
 
 const clamp = (n) => Math.min(1, Math.max(0, n))
 const ease = (n) => n * n * (3 - 2 * n)
 
-export default function Journey({ cart, onOpen }) {
+export default function Journey({ onOpen }) {
   const section = useRef(null)
   const [step, setStep] = useState(-1) // -1 is the hero
-  const flavour = steps[step]?.flavour ?? 'classic'
+  const current = steps[step]?.product ?? 'loaf'
 
   useEffect(() => {
     let frame = 0
@@ -63,8 +53,8 @@ export default function Journey({ cart, onOpen }) {
       const p = distance > 0 ? clamp(-el.getBoundingClientRect().top / distance) : 0
       el.style.setProperty('--hero', ease(clamp(p / 0.2))) // loaf leaves the hero
       el.style.setProperty('--in', ease(clamp((p - 0.1) / 0.22))) // ingredients arrive
-      el.style.setProperty('--choc', ease(clamp((p - 0.38) / 0.14))) // swap to chocolate
-      el.style.setProperty('--banana', ease(clamp((p - 0.68) / 0.14))) // swap to banana bread
+      el.style.setProperty('--two', ease(clamp((p - 0.38) / 0.14))) // swap to tea buns
+      el.style.setProperty('--three', ease(clamp((p - 0.68) / 0.14))) // swap to Suncrust
       setStep(p < 0.14 ? -1 : p < 0.43 ? 0 : p < 0.74 ? 1 : 2)
     }
     const onScroll = () => {
@@ -83,11 +73,6 @@ export default function Journey({ cart, onOpen }) {
   return (
     <section className={`journey${step >= 0 ? ' in-story' : ''}`} ref={section}>
       <div className="stage">
-        <nav className="bar">
-          <span className="logo">Nibbles</span>
-          <span aria-live="polite">Cart {cart}</span>
-        </nav>
-
         <p className="wordmark" aria-hidden="true">Nibbles</p>
 
         <div className="hero-copy">
@@ -107,31 +92,27 @@ export default function Journey({ cart, onOpen }) {
           ))}
         </div>
 
-        <button
-          className="loaf"
-          onClick={() => onOpen(flavour)}
-          aria-label={`View the ${names[flavour]}`}
-        >
-          <img className="loaf-classic" src={art.loaf} alt="" />
-          <img className="loaf-swap loaf-choc" src={art.chocLoaf} alt="" />
-          <img className="loaf-swap loaf-banana" src={art.bananaLoaf} alt="" />
+        <button className="loaf" onClick={() => onOpen(current)} aria-label={`View ${products[current].name}`}>
+          <img className="loaf-one" src={art.loaf} alt="" />
+          <img className="loaf-swap loaf-two" src={art.teaBuns} alt="" />
+          <img className="loaf-swap loaf-three" src={art.suncrust} alt="" />
         </button>
 
         {steps.map((s, i) => (
           <div key={s.title} className={`step${step === i ? ' on' : ''}`}>
             <h2>{s.title}</h2>
             <p>{s.line}</p>
-            {s.still && (
+            {i > 0 && (
               // Only shown with reduced motion, where the loaf does not change on scroll.
-              <button className="still" onClick={() => onOpen(s.flavour)} aria-label={`View the ${names[s.flavour]}`}>
-                <img src={s.still} alt="" />
+              <button className="still" onClick={() => onOpen(s.product)} aria-label={`View ${products[s.product].name}`}>
+                <img src={products[s.product].image} alt="" />
               </button>
             )}
           </div>
         ))}
 
         <p className={`hint${step >= 1 ? ' on' : ''}`}>Tap the loaf</p>
-        <button className="button order" onClick={() => onOpen(flavour)}>Order bread</button>
+        <button className="button order" onClick={() => onOpen(current)}>Order bread</button>
       </div>
     </section>
   )

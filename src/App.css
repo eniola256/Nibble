@@ -8,7 +8,7 @@ body {
   background: var(--white);
 }
 
-h1, h2, .wordmark, .logo {
+h1, h2, h3, .wordmark, .logo {
   font-family: 'Bagel Fat One', system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.1;
@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
 
 /* ---------- Scroll journey ---------- */
-.journey { --hero: 0; --in: 0; --choc: 0; --banana: 0; height: 420svh; }
+.journey { --hero: 0; --in: 0; --two: 0; --three: 0; height: 420svh; }
 
 .stage {
   --u: 1cqw; /* size unit for ingredients */
@@ -35,15 +35,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
 }
 
 .bar {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.9rem 1.25rem;
+  padding: 0.6rem 1.25rem;
   font-size: 0.85rem;
-  z-index: 3;
+  background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 5;
 }
+.bar a { color: inherit; text-decoration: none; padding: 0.3rem 0; }
+.bar .logo { color: var(--gold); }
 
 .logo { font-size: 1.5rem; }
 
@@ -73,7 +77,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   width: calc(90cqw - var(--hero) * 32cqw);
   translate: -50% -50%;
   rotate: calc((1 - var(--hero)) * -14deg);
-  scale: calc(1 + var(--choc) * 0.18);
+  scale: calc(1 + var(--two) * 0.18);
   border: 0;
   background: none;
   filter: drop-shadow(0 1.25rem 1rem rgb(59 34 18 / 0.28));
@@ -81,11 +85,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
 }
 .loaf:focus-visible { border-radius: 45%; }
 .loaf img { display: block; width: 100%; max-height: 36svh; }
-/* The flavoured loaves sit on top of the classic one and cross-fade on scroll. */
-.loaf-classic { opacity: calc(1 - var(--choc)); }
+/* The other breads sit on top of the loaf and cross-fade on scroll. */
+.loaf-one { opacity: calc(1 - var(--two)); }
 .loaf .loaf-swap { position: absolute; inset: 0; height: 100%; }
-.loaf .loaf-choc { opacity: calc(var(--choc) * (1 - var(--banana))); }
-.loaf .loaf-banana { opacity: var(--banana); }
+.loaf .loaf-two { opacity: calc(var(--two) * (1 - var(--three))); }
+.loaf .loaf-three { opacity: var(--three); }
 .still { display: none; }
 
 .piece {
@@ -98,9 +102,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   opacity: var(--show);
   pointer-events: none;
 }
-.classic { --show: calc(var(--in) * (1 - var(--choc))); }
-.choc { --show: calc(var(--choc) * (1 - var(--banana))); }
-.banana { --show: var(--banana); }
+.one { --show: calc(var(--in) * (1 - var(--two))); }
+.two { --show: calc(var(--two) * (1 - var(--three))); }
+.three { --show: var(--three); }
 .far { filter: blur(3px); }
 
 .step {
@@ -183,6 +187,28 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
 @keyframes open { from { opacity: 0; scale: 0.92; } }
 @keyframes gather { from { opacity: 0; transform: rotate(var(--a)) translateY(-90cqw) rotate(calc(-1 * var(--a))); } }
 
+/* ---------- Content sections ---------- */
+.section { max-width: 68rem; margin: 0 auto; padding: 4.5rem 1.25rem 1rem; text-align: center; }
+.section h2 { font-size: clamp(2.2rem, 9vw, 3.5rem); margin-bottom: 2rem; text-wrap: balance; }
+h3 { font-size: 1.2rem; line-height: 1.2; }
+.cards, .list { list-style: none; display: grid; gap: 1rem; }
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.75rem 0.5rem 1.25rem; border: 2px solid var(--brown); border-radius: 1.5rem; }
+.card h3 { min-height: 2.4em; display: grid; align-content: center; }
+.card .button { margin-top: auto; padding: 0.55rem 1.75rem; }
+.card-image { width: 100%; aspect-ratio: 328 / 220; border: 0; background: none; }
+.card-image img { width: 100%; height: 100%; object-fit: contain; }
+.card-image img.small { scale: 0.7; }
+.list li { display: grid; gap: 0.35rem; justify-items: center; padding: 1.25rem; border: 2px solid var(--brown); border-radius: 1.5rem; }
+.steps { counter-reset: step; }
+.steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--gold); font-weight: 700; }
+.list a, .contact a { color: inherit; font-weight: 700; padding: 0.5rem 0; }
+.contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 48rem) {
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* ---------- Footer ---------- */
 .footer { display: grid; gap: 1rem; justify-items: center; text-align: center; padding: 4rem 1.5rem 2rem; max-width: 30rem; margin: 0 auto; container-type: inline-size; }
 .footer a { color: inherit; padding: 0.5rem 0; }
@@ -209,7 +235,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
     --small: min(30vw, 50svh); /* loaf width in the story */
     max-width: none;
   }
-  .bar { padding: 1.25rem 3rem; font-size: 1rem; }
+  .bar { padding: 0.75rem 3rem; font-size: 1rem; }
   .logo { font-size: 2rem; }
   .stage > .wordmark { top: 10svh; font-size: min(27vw, 46svh); }
   .loaf {
@@ -243,8 +269,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline
   .stage > .wordmark, .stage > .hero-copy, .stage > .loaf, .stage > .step, .stage > .order, .stage > .hint { position: static; translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
   /* Kept apart: the CSS minifier drops translate and rotate when transform shares a rule. */
   .stage > .order { transform: none; }
+  .stage > .wordmark { margin-top: 1rem; }
   .loaf { width: min(90%, 30rem); }
-  .loaf-classic { opacity: 1; }
+  .loaf-one { opacity: 1; }
   .step { padding: 0; gap: 0.5rem; }
   .pieces, .hint, .loaf .loaf-swap { display: none; }
   .step .still { display: block; width: min(90%, 24rem); border: 0; background: none; pointer-events: auto; }

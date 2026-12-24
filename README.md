@@ -17,11 +17,12 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 | --- | --- |
 | Loader, hero, scroll scene, product view, footer | Built, waiting for review |
 | AI images | Not supplied. Drawn stand-ins are in `public/img/` |
-| Branches and contacts | Footer links to the official site until the real list is added |
+| Branches and contacts | Added from the official site |
 | Copy, ingredients, price | Placeholders. Check before filming |
 
 ## Where things are
 
+- `src/content.js` - products, sample prices, branches, contacts
 - `src/art.js` - image paths. Put your cut-outs in `public/img/` and change them here
 - `src/components/` - Loader, Journey (hero and scroll), ProductView, Footer
 - `src/App.css` - all styles
@@ -34,6 +35,10 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-24
 
+- Added content sections: product cards (`Shop.jsx`), how ordering works, why Nibbles, and branches with map links and contacts (`Info.jsx`). Facts are in `src/content.js`, taken from nibblesbakery.ng. Prices are samples.
+- Scroll steps now show the real breads (Loaf, Tea Buns, Suncrust). Removed the chocolate and banana concepts and their art.
+- The top bar now stays visible on the whole page. The footer is shorter.
+- The ordering steps, including delivery and online payment, restate the bakery's site. No checkout exists in this concept.
 - Added "Loading" with three animated dots under the loader (`Loader.jsx`, `App.css`).
 - The loader now plays on every page load instead of only the first visit (`Loader.jsx`).
 - Replaced the "Baked" step with "Banana": banana bread with its own ingredients and product view (sample price). Six new drawings in `public/img/`. Confirm Nibbles sells it before filming.

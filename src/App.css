@@ -20,7 +20,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
 
 /* ---------- Scroll journey ---------- */
-.journey { --hero: 0; --s0: 0; --s1: 0; --s2: 0; --s3: 0; --first: 1; position: relative; height: 460svh; }
+.journey { --hero: 0; --s0: 0; --s1: 0; --s2: 0; --s3: 0; --first: 1; position: relative; height: 100svh; }
+.journey.ordering { height: 460svh; }
 .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
 html { scroll-snap-type: y proximity; }
 
@@ -48,7 +49,12 @@ html { scroll-snap-type: y proximity; }
   backdrop-filter: blur(8px);
   z-index: 5;
 }
-.bar a { color: inherit; text-decoration: none; padding: 0.3rem 0; }
+.bar a { color: inherit; text-decoration: none; padding: 0.5rem 0; }
+.bar-end { display: flex; align-items: center; gap: 1.25rem; font-size: 1rem; font-weight: 700; }
+.bar a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+.cart { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; }
+.count { position: absolute; top: -0.1rem; right: -0.25rem; min-width: 1.2rem; height: 1.2rem; padding: 0 0.3rem; border-radius: 99px; background: var(--gold); border: 1.5px solid var(--brown); font-size: 0.7rem; line-height: 1; display: grid; place-items: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bar .logo { color: var(--gold); }
 
 .logo { font-size: 1.5rem; }
@@ -201,9 +207,10 @@ html { scroll-snap-type: y proximity; }
 @keyframes open { from { opacity: 0; scale: 0.92; } }
 @keyframes gather { from { opacity: 0; transform: rotate(var(--a)) translateY(-90cqw) rotate(calc(-1 * var(--a))); } }
 
-/* ---------- Footer ---------- */
-.footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: center; text-align: center; padding: 4rem 1.25rem 2rem; max-width: 34rem; margin: 0 auto; container-type: inline-size; scroll-snap-align: start; }
-.footer h2 { font-size: 2rem; }
+/* ---------- About page ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: center; text-align: center; max-width: 34rem; margin: 0 auto; padding: 5.5rem 1.25rem 2rem; }
+.about h1 { font-size: 2.5rem; color: var(--gold); text-shadow: 0.04em 0.04em 0 var(--brown); }
+.about h2 { font-size: 2rem; margin-top: 1rem; }
 .branches { list-style: none; width: 100%; }
 .branches li { border-bottom: 1px solid var(--brown); }
 .branches a { display: block; padding: 0.75rem 0; color: inherit; text-decoration: none; }
@@ -270,19 +277,20 @@ html { scroll-snap-type: y proximity; }
 
 }
 
-/* ---------- Reduced motion: the hero, then the breads as a plain list ---------- */
+/* ---------- Reduced motion: no scroll effects; "#order" shows the breads as a list ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-snap-type: none; }
-  .journey { height: auto; }
-  .stage { position: static; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; padding: 3.5rem 1.5rem 2rem; text-align: center; }
+  .journey, .journey.ordering { height: auto; }
+  .stage { position: static; height: auto; min-height: 100svh; display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 4.5rem 1.5rem 2rem; text-align: center; }
   .stage > .wordmark, .stage > .hero-copy, .stage > .loaf, .stage > .step, .stage > .order { position: static; translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
   /* Kept apart: the CSS minifier drops translate and rotate when transform shares a rule. */
-  .stage > .order { transform: none; display: none; }
-  .stage > .wordmark { margin-top: 1rem; }
+  .stage > .order { transform: none; }
   .stage > .hero-copy { text-align: center; }
   .hero-copy p { margin-inline: auto; }
   .loaf { width: min(90%, 30rem); }
   .loaf-one { opacity: 1 !important; }
+  .journey:not(.ordering) .step { display: none; }
+  .journey.ordering .stage > .wordmark, .journey.ordering .stage > .hero-copy, .journey.ordering .stage > .loaf, .journey.ordering .stage > .order { display: none; }
   .step { padding: 0; gap: 0.75rem; pointer-events: auto; }
   .pieces, .loaf .loaf-swap, .dots, .turn, .snap { display: none; }
   .step .still { display: block; }

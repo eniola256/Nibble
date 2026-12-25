@@ -24,7 +24,7 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 
 - `src/content.js` - products, sample prices, branches, contacts
 - `src/art.js` - image paths. Put your cut-outs in `public/img/` and change them here
-- `src/components/` - Loader, Journey (hero and bread slides), ProductView, Footer, Distributor
+- `src/components/` - Loader, Journey (hero and bread slides), ProductView, About, Distributor
 - `src/App.css` - all styles
 
 The loader plays on every page load, unless reduced motion is on.
@@ -35,6 +35,8 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-25
 
+- The homepage is now only the hero. "Order bread" opens the breads (`#order`), and a new About link opens `#about` with the bakery's story, branches, contacts and the distributor form (`About.jsx` replaces `Footer.jsx`).
+- The cart is now Google's Material Symbols cart icon with a count, embedded as SVG (`CartIcon.jsx`).
 - Ordering is now one bread at a time: hero, then four bread slides with Back, Next, a dot indicator and "Add to cart". Scrolling still animates between them (`Journey.jsx`).
 - Removed the product card grid, "How ordering works" and "Why Nibbles".
 - Footer now has the branches, contacts and a "Become a distributor" form (`Footer.jsx`, `Distributor.jsx`). The form checks input but sends and stores nothing.

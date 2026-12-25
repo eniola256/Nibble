@@ -35,6 +35,7 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-25
 
+- Made the float bigger and a little faster, with a slight tilt.
 - The breads now float gently, except with reduced motion.
 - Replaced the "sample price" labels and the long disclaimer with one short concept line on the bread slides, product view and About. Prices are still invented.
 - Smoother bread animation: the motion eases toward the scroll position, breads slide past each other instead of fading on top of one another, and only transforms and opacity change per frame (`Journey.jsx`, `App.css`).

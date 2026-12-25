@@ -16,7 +16,7 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 | Part | State |
 | --- | --- |
 | Loader, hero, bread slides, product view, footer | Built, waiting for review |
-| AI images | Not supplied. Drawn stand-ins are in `public/img/` |
+| Bread images | AI-generated stand-ins, not real Nibbles products. Ingredients are still drawings |
 | Cart and checkout | Built. Front end only; the cart empties on refresh |
 | Branches and contacts | Added from the official site |
 | Copy, ingredients, price | Placeholders. Check before filming |
@@ -36,6 +36,7 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-25
 
+- Replaced the four bread drawings with AI-generated photos, backgrounds removed (`public/img/*.webp`, `src/art.js`). Suncrust Jumbo and Mini share one image.
 - Added a cart and checkout at `#cart` (`Checkout.jsx`, `App.jsx`, `App.css`): quantities, remove, pickup branch or delivery address, form checks and a confirmation. Prices are now numbers in `content.js` so they can be added up. No payment or delivery fee.
 - Made the float bigger and a little faster, with a slight tilt.
 - The breads now float gently, except with reduced motion.

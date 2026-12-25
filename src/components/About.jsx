@@ -32,7 +32,7 @@ export default function About() {
 
       <Distributor />
 
-      <p><small>Unofficial redesign concept. Not affiliated with Nibbles Bakery. Images and prices are samples.</small></p>
+      <p className="note">Concept site. Not run by Nibbles Bakery.</p>
     </div>
   )
 }

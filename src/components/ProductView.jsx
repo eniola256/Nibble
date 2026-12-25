@@ -31,7 +31,8 @@ export default function ProductView({ selected, cart, onAdd, onClose }) {
 
       <div className="details">
         <h2 id="product-name">{product.name}</h2>
-        <p className="price">{product.price} <small>sample price</small></p>
+        <p className="price">{product.price}</p>
+        <p className="note">Concept site. Not Nibbles’ official prices.</p>
         <button
           className="button"
           onClick={() => {

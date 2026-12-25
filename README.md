@@ -15,7 +15,7 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 
 | Part | State |
 | --- | --- |
-| Loader, hero, scroll scene, product view, footer | Built, waiting for review |
+| Loader, hero, bread slides, product view, footer | Built, waiting for review |
 | AI images | Not supplied. Drawn stand-ins are in `public/img/` |
 | Branches and contacts | Added from the official site |
 | Copy, ingredients, price | Placeholders. Check before filming |
@@ -24,7 +24,7 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 
 - `src/content.js` - products, sample prices, branches, contacts
 - `src/art.js` - image paths. Put your cut-outs in `public/img/` and change them here
-- `src/components/` - Loader, Journey (hero and scroll), ProductView, Footer
+- `src/components/` - Loader, Journey (hero and bread slides), ProductView, Footer, Distributor
 - `src/App.css` - all styles
 
 The loader plays on every page load, unless reduced motion is on.
@@ -32,6 +32,12 @@ The loader plays on every page load, unless reduced motion is on.
 ## Change log
 
 Newest first. Every change gets an entry: what changed, why, and which files.
+
+### 2026-12-25
+
+- Ordering is now one bread at a time: hero, then four bread slides with Back, Next, a dot indicator and "Add to cart". Scrolling still animates between them (`Journey.jsx`).
+- Removed the product card grid, "How ordering works" and "Why Nibbles".
+- Footer now has the branches, contacts and a "Become a distributor" form (`Footer.jsx`, `Distributor.jsx`). The form checks input but sends and stores nothing.
 
 ### 2026-12-24
 

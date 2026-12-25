@@ -153,7 +153,7 @@ export default function Journey({ ordering, onOpen, onAdd }) {
             {/* Shown with reduced motion only, where the breads are a plain list. */}
             <img className="still" src={products[id].image} alt="" />
             <p className="price">
-              {products[id].price} <small>sample price</small>
+              {products[id].price}
             </p>
             <button className="button still" onClick={() => add(id)}>Add to cart</button>
           </div>
@@ -172,6 +172,7 @@ export default function Journey({ ordering, onOpen, onAdd }) {
           {step ? 'Add to cart' : 'Order bread'}
         </button>
         <button className={`button turn next${step && step < slides.length ? ' on' : ''}`} onClick={() => goTo(step + 1)}>Next</button>
+        {ordering && <p className="note">Concept site. Not Nibbles’ official prices.</p>}
       </div>
 
       {/* Invisible scroll-snap points, one per slide */}

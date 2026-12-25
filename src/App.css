@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--brown); outline-offset: 4px; }
 
 /* ---------- Scroll journey ---------- */
-.journey { --hero: 0; --s0: 0; --s1: 0; --s2: 0; --s3: 0; --first: 1; position: relative; height: 100svh; }
+.journey { --hero: 0; --s0: 0; --s1: 0; --s2: 0; --s3: 0; --d0: 0; --d1: -1; --d2: -1; --d3: -1; --o0: 1; --o1: 0; --o2: 0; --o3: 0; position: relative; height: 100svh; }
 .journey.ordering { height: 460svh; }
 .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
 html { scroll-snap-type: y proximity; }
@@ -78,24 +78,36 @@ html { scroll-snap-type: y proximity; }
 .hero-copy h1 { font-size: clamp(1.6rem, 8cqw, 2.3rem); text-wrap: balance; }
 .hero-copy p { margin: 0.6rem auto 0; max-width: 28ch; }
 
+/* Only translate, scale, rotate and opacity change on scroll: the browser can animate those without redrawing. */
 .loaf {
   position: absolute;
   left: 50%;
-  top: calc(36svh + var(--hero) * 14svh);
-  width: calc(90cqw - var(--hero) * 32cqw);
-  translate: -50% -50%;
+  top: 36svh;
+  width: 90cqw;
+  translate: -50% calc(-50% + var(--hero) * 14svh);
   rotate: calc((1 - var(--hero)) * -14deg);
-    border: 0;
+  scale: calc(1 - var(--hero) * 0.355);
+  border: 0;
   background: none;
-  filter: drop-shadow(0 1.25rem 1rem rgb(59 34 18 / 0.28));
   z-index: 2;
 }
 .loaf:focus-visible { border-radius: 45%; }
-.loaf img { display: block; width: 100%; max-height: 36svh; }
-/* The other breads sit on top of the loaf and cross-fade on scroll. */
+/* Each bread leaves to the left while the next arrives from the right. */
+.loaf img {
+  --size: 1;
+  display: block;
+  width: 100%;
+  max-height: 36svh;
+  object-fit: contain;
+  opacity: var(--o);
+  translate: calc(var(--d) * -65%) 0;
+  rotate: calc(var(--d) * -12deg);
+  scale: calc(var(--size) * (0.8 + var(--o) * 0.2));
+  filter: drop-shadow(0 1.25rem 1rem rgb(59 34 18 / 0.28));
+  will-change: translate, scale, rotate, opacity;
+}
+.loaf img.small { --size: 0.75; }
 .loaf .loaf-swap { position: absolute; inset: 0; height: 100%; }
-.loaf img { object-fit: contain; }
-.loaf img.small { scale: 0.75; }
 .still { display: none; }
 
 .piece {
@@ -120,10 +132,11 @@ html { scroll-snap-type: y proximity; }
   pointer-events: none;
   opacity: 0;
   translate: 0 1.5rem;
-  transition: opacity 0.35s, translate 0.35s;
+  transition: opacity 0.15s, translate 0.15s;
   z-index: 1;
 }
-.step.on { opacity: 1; translate: 0; }
+/* The old text leaves before the new text arrives, so they never overlap. */
+.step.on { opacity: 1; translate: 0; transition: opacity 0.35s 0.15s, translate 0.35s 0.15s; }
 .step h2 { font-size: 11cqw; text-wrap: balance; }
 
 
@@ -244,16 +257,17 @@ html { scroll-snap-type: y proximity; }
     --u: min(1cqw, 0.65svh);
     --spread: 0.78%;
     --big: min(46vw, 80svh); /* loaf width in the hero */
-    --small: min(30vw, 50svh); /* loaf width in the story */
     max-width: none;
   }
   .bar { padding: 0.75rem 3rem; font-size: 1rem; }
   .logo { font-size: 2rem; }
   .stage > .wordmark { top: 10svh; font-size: min(27vw, 46svh); }
   .loaf {
-    left: calc(32% + var(--hero) * 18%);
-    top: calc(63svh - var(--hero) * 12svh);
-    width: calc(var(--big) - var(--hero) * (var(--big) - var(--small)));
+    left: 32%;
+    top: 63svh;
+    width: var(--big);
+    translate: calc(-50% + var(--hero) * 18cqw) calc(-50% - var(--hero) * 12svh);
+    scale: calc(1 - var(--hero) * 0.36);
   }
   .loaf img { max-height: none; }
   .hero-copy { inset: 62svh 5% auto 58%; text-align: left; }
@@ -288,7 +302,7 @@ html { scroll-snap-type: y proximity; }
   .stage > .hero-copy { text-align: center; }
   .hero-copy p { margin-inline: auto; }
   .loaf { width: min(90%, 30rem); }
-  .loaf-one { opacity: 1 !important; }
+  .loaf img.loaf-one { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
   .journey:not(.ordering) .step { display: none; }
   .journey.ordering .stage > .wordmark, .journey.ordering .stage > .hero-copy, .journey.ordering .stage > .loaf, .journey.ordering .stage > .order { display: none; }
   .step { padding: 0; gap: 0.75rem; pointer-events: auto; }

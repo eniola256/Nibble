@@ -25,6 +25,7 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 export default function Journey({ ordering, onOpen, onAdd }) {
   const section = useRef(null)
+  const shown = useRef(0) // the position being drawn, which trails the scroll position
   const [step, setStep] = useState(0) // 0 is the hero, 1 to 4 are the breads
   const [added, setAdded] = useState(null)
   const current = slides[Math.max(step, 1) - 1].id
@@ -46,30 +47,47 @@ export default function Journey({ ordering, onOpen, onAdd }) {
   }, [ordering])
 
   useEffect(() => {
+    const el = section.current
     let frame = 0
+    let last = 0
+    let target = 0 // counts slides: 0 is the hero, 1 the first bread, and so on
     let left = false // true once the visitor has moved past the hero
-    const update = () => {
-      frame = 0
-      const el = section.current
-      const distance = stride()
-      // t counts slides: 0 is the hero, 1 the first bread, and so on.
-      const t = distance > 0 ? Math.min(slides.length, Math.max(0, -el.getBoundingClientRect().top / distance)) : 0
+
+    const draw = (t) => {
       el.style.setProperty('--hero', ease(clamp(t)))
       slides.forEach((_, i) => {
-        const near = clamp(1 - (Math.abs(t - (i + 1)) - 0.25) * 2)
-        el.style.setProperty(`--s${i}`, ease(near))
+        // How far this bread is from the centre: negative is still to come, positive has gone.
+        // The first loaf is also the hero loaf, so it stays put on the way down.
+        const d = Math.min(1, Math.max(-1, i === 0 && t < 1 ? 0 : t - (i + 1)))
+        el.style.setProperty(`--d${i}`, d)
+        el.style.setProperty(`--o${i}`, ease(clamp(1 - Math.abs(d) * 1.25)))
+        el.style.setProperty(`--s${i}`, ease(clamp(1 - (Math.abs(t - (i + 1)) - 0.1) * 1.4)))
       })
-      // The first loaf is also the hero loaf, so it stays visible on the way down.
-      el.style.setProperty('--first', t <= 1 ? 1 : ease(clamp(1 - (t - 1.25) * 2)))
-      setStep(Math.round(t))
-      // Scrolling or pressing Back all the way to the hero returns to the homepage.
-      if (t > 0.5) left = true
-      else if (left && t === 0 && window.location.hash === '#order') window.location.hash = ''
     }
+
+    // Each frame closes part of the gap, so wheel steps and quick flicks arrive as a glide.
+    const tick = (now) => {
+      const dt = last ? Math.min(now - last, 50) : 16
+      last = now
+      const gap = target - shown.current
+      const settled = reduced() || Math.abs(gap) < 0.001
+      shown.current = settled ? target : shown.current + gap * (1 - Math.exp(-dt / 120))
+      draw(shown.current)
+      frame = settled ? 0 : requestAnimationFrame(tick)
+      if (settled) last = 0
+    }
+
     const onScroll = () => {
-      frame ||= requestAnimationFrame(update)
+      const distance = stride()
+      target = distance > 0 ? Math.min(slides.length, Math.max(0, -el.getBoundingClientRect().top / distance)) : 0
+      setStep(Math.round(target))
+      // Scrolling or pressing Back all the way to the hero returns to the homepage.
+      if (target > 0.5) left = true
+      else if (left && target === 0 && window.location.hash === '#order') window.location.hash = ''
+      frame ||= requestAnimationFrame(tick)
     }
-    update()
+
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
@@ -122,7 +140,7 @@ export default function Journey({ ordering, onOpen, onAdd }) {
             <img
               key={slide.id}
               className={`${i ? 'loaf-swap' : 'loaf-one'}${products[slide.id].small ? ' small' : ''}`}
-              style={{ opacity: i ? `var(--s${i})` : 'var(--first)' }}
+              style={{ '--d': `var(--d${i})`, '--o': `var(--o${i})` }}
               src={products[slide.id].image}
               alt=""
             />

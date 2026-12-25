@@ -51,7 +51,8 @@ html { scroll-snap-type: y proximity; }
 }
 .bar a { color: inherit; text-decoration: none; padding: 0.5rem 0; }
 .bar-end { display: flex; align-items: center; gap: 1.25rem; font-size: 1rem; font-weight: 700; }
-.bar a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+.bar a.cart[aria-current] { border-radius: 50%; background: var(--gold); }
+.bar a[aria-current]:not(.cart) { text-decoration: underline; text-underline-offset: 0.35em; }
 .cart { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; }
 .count { position: absolute; top: -0.1rem; right: -0.25rem; min-width: 1.2rem; height: 1.2rem; padding: 0 0.3rem; border-radius: 99px; background: var(--gold); border: 1.5px solid var(--brown); font-size: 0.7rem; line-height: 1; display: grid; place-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -239,10 +240,36 @@ html { scroll-snap-type: y proximity; }
 .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; }
 .contact a { color: inherit; font-weight: 700; padding: 0.5rem 0; }
 
+.added a, .status a { color: inherit; font-weight: 700; }
+
+/* ---------- Checkout ---------- */
+.checkout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 34rem; margin: 0 auto; padding: 5.5rem 1.25rem 2.5rem; }
+.checkout h1 { font-size: 2.5rem; color: var(--gold); text-shadow: 0.04em 0.04em 0 var(--brown); text-align: center; }
+.checkout.done { justify-items: center; text-align: center; }
+a.button { display: inline-block; text-decoration: none; }
+.lines { list-style: none; }
+.lines li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid rgb(59 34 18 / 0.2); }
+.lines img { width: 4rem; height: 4rem; object-fit: contain; grid-row: span 2; }
+.lines li > div:not(.qty) { grid-row: span 2; }
+.lines h2 { font-size: 1.15rem; color: var(--brown); text-shadow: none; }
+.remove { border: 0; background: none; padding: 0.35rem 0; font-size: 0.85rem; text-decoration: underline; }
+.qty { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+.qty button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--brown); background: var(--white); }
+.qty button:disabled { opacity: 0.35; cursor: default; }
+.line-total { grid-column: 3; justify-self: end; }
+.summary { display: grid; gap: 0.75rem; align-content: start; padding: 1.25rem; border: 2px solid var(--brown); border-radius: 1.25rem; }
+.summary fieldset { border: 0; display: flex; gap: 1.5rem; }
+.summary legend { font-weight: 700; margin-bottom: 0.25rem; }
+.summary .choice { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-weight: 400; }
+.choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--brown); }
+.summary dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; }
+.summary .total { border-top: 2px solid var(--brown); font-weight: 700; font-size: 1.25rem; }
+.summary .note { text-align: center; }
+
 .distributor h2 { font-size: 2rem; }
 .distributor form { display: grid; gap: 0.75rem; width: min(100%, 20rem); text-align: left; }
-.distributor label { display: grid; gap: 0.25rem; font-weight: 700; }
-.distributor input { font: inherit; color: inherit; padding: 0.7rem 0.9rem; border: 2px solid var(--brown); border-radius: 0.75rem; }
+.distributor label, .summary label { display: grid; gap: 0.25rem; font-weight: 700; }
+.distributor input, .summary input:not([type='radio']), .summary select, .summary textarea { width: 100%; font: inherit; color: inherit; background: var(--white); padding: 0.7rem 0.9rem; border: 2px solid var(--brown); border-radius: 0.75rem; }
 .error { font-size: 0.85rem; font-weight: 400; color: #a32d2d; }
 .distributor > p { max-width: 32ch; }
 
@@ -289,6 +316,9 @@ html { scroll-snap-type: y proximity; }
   .dots { right: 2rem; }
   .step { padding: 11svh 1.5rem calc(5svh + 6.5rem); }
   .step h2 { font-size: min(5.5vw, 9svh); }
+
+  .checkout:not(.done) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; max-width: 70rem; }
+  .checkout:not(.done) h1 { grid-column: 1 / -1; text-align: left; }
 
   .product { max-width: none; padding: 3rem; }
   .product[open] { flex-direction: row; gap: 6vw; }

@@ -2,11 +2,13 @@
 // The site lists no prices or sizes, so every price here is a sample.
 import { art } from './art'
 
+export const naira = (amount) => `₦${amount.toLocaleString('en-NG')}`
+
 export const products = {
-  loaf: { name: 'Nibbles Loaf', price: '₦1,500', image: art.loaf, view: art.sliced },
-  jumbo: { name: 'Suncrust Jumbo', price: '₦2,000', image: art.suncrust, view: art.suncrust },
-  buns: { name: 'Nibbles Tea Buns', price: '₦800', image: art.teaBuns, view: art.teaBuns },
-  mini: { name: 'Suncrust Mini', price: '₦700', image: art.suncrust, view: art.suncrust, small: true },
+  loaf: { name: 'Nibbles Loaf', price: 1500, image: art.loaf, view: art.sliced },
+  jumbo: { name: 'Suncrust Jumbo', price: 2000, image: art.suncrust, view: art.suncrust },
+  buns: { name: 'Nibbles Tea Buns', price: 800, image: art.teaBuns, view: art.teaBuns },
+  mini: { name: 'Suncrust Mini', price: 700, image: art.suncrust, view: art.suncrust, small: true },
 }
 
 export const branches = [

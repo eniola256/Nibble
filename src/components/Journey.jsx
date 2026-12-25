@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { art } from '../art'
-import { products } from '../content'
+import { naira, products } from '../content'
 
 // x/y: resting place in % of the stage. dx/dy: direction it flies in from.
 const places = [
@@ -99,12 +99,12 @@ export default function Journey({ ordering, onOpen, onAdd }) {
 
   useEffect(() => {
     if (!added) return
-    const timer = setTimeout(() => setAdded(null), 2000)
+    const timer = setTimeout(() => setAdded(null), 3000)
     return () => clearTimeout(timer)
   }, [added])
 
   const add = (id) => {
-    onAdd()
+    onAdd(id)
     setAdded({ id }) // a new object restarts the message timer
   }
 
@@ -153,7 +153,7 @@ export default function Journey({ ordering, onOpen, onAdd }) {
             {/* Shown with reduced motion only, where the breads are a plain list. */}
             <img className="still" src={products[id].image} alt="" />
             <p className="price">
-              {products[id].price}
+              {naira(products[id].price)}
             </p>
             <button className="button still" onClick={() => add(id)}>Add to cart</button>
           </div>
@@ -165,7 +165,11 @@ export default function Journey({ ordering, onOpen, onAdd }) {
           ))}
         </nav>
 
-        <p className="added" role="status">{added && step && added.id === current ? `${products[added.id].name} added to cart` : ''}</p>
+        <p className="added" role="status">{added && step && added.id === current && (
+            <>
+              {products[added.id].name} added. <a href="#cart">View cart</a>
+            </>
+          )}</p>
 
         <button className={`button turn back${step ? ' on' : ''}`} onClick={() => goTo(step - 1)}>Back</button>
         <button className="button order" onClick={() => (step ? add(current) : (window.location.hash = 'order'))}>

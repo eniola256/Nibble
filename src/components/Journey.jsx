@@ -23,7 +23,7 @@ const clamp = (n) => Math.min(1, Math.max(0, n))
 const ease = (n) => n * n * (3 - 2 * n)
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function Journey({ onOpen, onAdd }) {
+export default function Journey({ ordering, onOpen, onAdd }) {
   const section = useRef(null)
   const [step, setStep] = useState(0) // 0 is the hero, 1 to 4 are the breads
   const [added, setAdded] = useState(null)
@@ -34,16 +34,20 @@ export default function Journey({ onOpen, onAdd }) {
 
   const goTo = (n) => {
     const behavior = reduced() ? 'auto' : 'smooth'
-    if (n > slides.length) {
-      document.querySelector('footer').scrollIntoView({ behavior })
-      return
-    }
     const top = section.current.getBoundingClientRect().top + window.scrollY
     window.scrollTo({ top: top + n * stride(), behavior })
   }
 
+  // "Order bread" lengthens the page, then glides from the hero to the first bread.
+  useEffect(() => {
+    if (ordering && !reduced()) goTo(1)
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+    // goTo only reads refs and constants, so it is safe to leave out.
+  }, [ordering])
+
   useEffect(() => {
     let frame = 0
+    let left = false // true once the visitor has moved past the hero
     const update = () => {
       frame = 0
       const el = section.current
@@ -58,6 +62,9 @@ export default function Journey({ onOpen, onAdd }) {
       // The first loaf is also the hero loaf, so it stays visible on the way down.
       el.style.setProperty('--first', t <= 1 ? 1 : ease(clamp(1 - (t - 1.25) * 2)))
       setStep(Math.round(t))
+      // Scrolling or pressing Back all the way to the hero returns to the homepage.
+      if (t > 0.5) left = true
+      else if (left && t === 0 && window.location.hash === '#order') window.location.hash = ''
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(update)
@@ -70,7 +77,7 @@ export default function Journey({ onOpen, onAdd }) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [ordering])
 
   useEffect(() => {
     if (!added) return
@@ -84,7 +91,7 @@ export default function Journey({ onOpen, onAdd }) {
   }
 
   return (
-    <section className="journey" ref={section}>
+    <section className={`journey${ordering ? ' ordering' : ''}`} ref={section}>
       <div className="stage">
         <p className="wordmark" aria-hidden="true">Nibbles</p>
 
@@ -143,14 +150,14 @@ export default function Journey({ onOpen, onAdd }) {
         <p className="added" role="status">{added && step && added.id === current ? `${products[added.id].name} added to cart` : ''}</p>
 
         <button className={`button turn back${step ? ' on' : ''}`} onClick={() => goTo(step - 1)}>Back</button>
-        <button className="button order" onClick={() => (step ? add(current) : goTo(1))}>
+        <button className="button order" onClick={() => (step ? add(current) : (window.location.hash = 'order'))}>
           {step ? 'Add to cart' : 'Order bread'}
         </button>
-        <button className={`button turn next${step ? ' on' : ''}`} onClick={() => goTo(step + 1)}>Next</button>
+        <button className={`button turn next${step && step < slides.length ? ' on' : ''}`} onClick={() => goTo(step + 1)}>Next</button>
       </div>
 
       {/* Invisible scroll-snap points, one per slide */}
-      {Array.from({ length: slides.length + 1 }, (_, i) => (
+      {ordering && Array.from({ length: slides.length + 1 }, (_, i) => (
         <span key={i} className="snap" style={{ top: `${i * 90}svh` }} />
       ))}
     </section>

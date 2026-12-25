@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { art } from '../art'
-import { products } from '../content'
+import { naira, products } from '../content'
 
 const ring = [art.wheat, art.egg, art.butter, art.flour, art.sugar, art.wheat]
 
@@ -31,18 +31,22 @@ export default function ProductView({ selected, cart, onAdd, onClose }) {
 
       <div className="details">
         <h2 id="product-name">{product.name}</h2>
-        <p className="price">{product.price}</p>
+        <p className="price">{naira(product.price)}</p>
         <p className="note">Concept site. Not Nibbles’ official prices.</p>
         <button
           className="button"
           onClick={() => {
-            onAdd()
+            onAdd(selected)
             setAdded(true)
           }}
         >
           Add to cart
         </button>
-        <p className="status" role="status">{added ? `Added. ${cart} in your cart.` : ''}</p>
+        <p className="status" role="status">{added && (
+            <>
+              Added. <a href="#cart" onClick={() => dialog.current.close()}>View cart ({cart})</a>
+            </>
+          )}</p>
       </div>
     </dialog>
   )

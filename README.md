@@ -1,7 +1,7 @@
 # Nibbles redesign concept
 
 Unofficial redesign of https://nibblesbakery.ng/ for a before-and-after video. Not a client job.
-React + Vite, phone first. No backend or checkout.
+React + Vite, phone first. No backend. The checkout is front end only: no payment, and nothing is sent.
 
 ## Run it
 
@@ -17,6 +17,7 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 | --- | --- |
 | Loader, hero, bread slides, product view, footer | Built, waiting for review |
 | AI images | Not supplied. Drawn stand-ins are in `public/img/` |
+| Cart and checkout | Built. Front end only; the cart empties on refresh |
 | Branches and contacts | Added from the official site |
 | Copy, ingredients, price | Placeholders. Check before filming |
 
@@ -24,7 +25,7 @@ npm run dev -- --host    # also open it on your phone (same Wi-Fi)
 
 - `src/content.js` - products, sample prices, branches, contacts
 - `src/art.js` - image paths. Put your cut-outs in `public/img/` and change them here
-- `src/components/` - Loader, Journey (hero and bread slides), ProductView, About, Distributor
+- `src/components/` - Loader, Journey (hero and bread slides), ProductView, Checkout, About, Distributor
 - `src/App.css` - all styles
 
 The loader plays on every page load, unless reduced motion is on.
@@ -35,6 +36,7 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-25
 
+- Added a cart and checkout at `#cart` (`Checkout.jsx`, `App.jsx`, `App.css`): quantities, remove, pickup branch or delivery address, form checks and a confirmation. Prices are now numbers in `content.js` so they can be added up. No payment or delivery fee.
 - Made the float bigger and a little faster, with a slight tilt.
 - The breads now float gently, except with reduced motion.
 - Replaced the "sample price" labels and the long disclaimer with one short concept line on the bread slides, product view and About. Prices are still invented.

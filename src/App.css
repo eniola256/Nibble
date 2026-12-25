@@ -87,7 +87,7 @@ html { scroll-snap-type: y proximity; }
   width: 90cqw;
   translate: -50% calc(-50% + var(--hero) * 14svh);
   rotate: calc((1 - var(--hero)) * -14deg);
-  scale: calc(1 - var(--hero) * 0.355);
+  scale: calc(0.77 - var(--hero) * 0.125);
   border: 0;
   background: none;
   z-index: 2;
@@ -302,7 +302,7 @@ a.button { display: inline-block; text-decoration: none; }
     top: 63svh;
     width: var(--big);
     translate: calc(-50% + var(--hero) * 18cqw) calc(-50% - var(--hero) * 12svh);
-    scale: calc(1 - var(--hero) * 0.36);
+    scale: calc(0.76 - var(--hero) * 0.12);
   }
   .loaf img { max-height: none; }
   .hero-copy { inset: 62svh 5% auto 58%; text-align: left; }
@@ -339,7 +339,7 @@ a.button { display: inline-block; text-decoration: none; }
   .stage > .order { transform: none; }
   .stage > .hero-copy { text-align: center; }
   .hero-copy p { margin-inline: auto; }
-  .loaf { width: min(90%, 30rem); }
+  .loaf { width: min(70%, 24rem); }
   .loaf img.loaf-one { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
   .journey:not(.ordering) .step { display: none; }
   .journey.ordering .stage > .wordmark, .journey.ordering .stage > .hero-copy, .journey.ordering .stage > .loaf, .journey.ordering .stage > .order { display: none; }

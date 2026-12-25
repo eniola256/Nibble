@@ -36,6 +36,7 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-25
 
+- Made the hero loaf smaller, about three quarters of its old width (`App.css`). Its size on the bread slides is unchanged.
 - Replaced the four bread drawings with AI-generated photos, backgrounds removed (`public/img/*.webp`, `src/art.js`). Suncrust Jumbo and Mini share one image.
 - Added a cart and checkout at `#cart` (`Checkout.jsx`, `App.jsx`, `App.css`): quantities, remove, pickup branch or delivery address, form checks and a confirmation. Prices are now numbers in `content.js` so they can be added up. No payment or delivery fee.
 - Made the float bigger and a little faster, with a slight tilt.

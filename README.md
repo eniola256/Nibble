@@ -35,6 +35,7 @@ Newest first. Every change gets an entry: what changed, why, and which files.
 
 ### 2026-12-25
 
+- Smoother bread animation: the motion eases toward the scroll position, breads slide past each other instead of fading on top of one another, and only transforms and opacity change per frame (`Journey.jsx`, `App.css`).
 - The homepage is now only the hero. "Order bread" opens the breads (`#order`), and a new About link opens `#about` with the bakery's story, branches, contacts and the distributor form (`About.jsx` replaces `Footer.jsx`).
 - The cart is now Google's Material Symbols cart icon with a count, embedded as SVG (`CartIcon.jsx`).
 - Ordering is now one bread at a time: hero, then four bread slides with Back, Next, a dot indicator and "Add to cart". Scrolling still animates between them (`Journey.jsx`).
